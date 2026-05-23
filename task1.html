@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akshaya Portfolio</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f5f7ff;
+            color: #333;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            width: 100%;
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        nav h2 {
+            color: #4f46e5;
+            font-size: 30px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4f46e5;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 8%;
+            background: linear-gradient(to right, #eef2ff, #ffffff);
+        }
+
+        .hero-text {
+            max-width: 750px;
+        }
+
+        .hero-text h3 {
+            color: #4f46e5;
+            font-size: 24px;
+        }
+
+        .hero-text h1 {
+            font-size: 65px;
+            margin: 15px 0;
+        }
+
+        .hero-text span {
+            color: #4f46e5;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 35px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #312e81;
+            transform: scale(1.05);
+        }
+
+        /* SECTION */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title h2 {
+            color: #4f46e5;
+            font-size: 42px;
+        }
+
+        .title p {
+            color: gray;
+            margin-top: 10px;
+        }
+
+        /* ABOUT */
+
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .about-box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .about-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .about-box h3 {
+            color: #4f46e5;
+            margin-bottom: 15px;
+        }
+
+        .about-box p {
+            line-height: 1.8;
+        }
+
+        /* SKILLS */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-box i {
+            font-size: 45px;
+            color: #4f46e5;
+            margin-bottom: 20px;
+        }
+
+        .skill-box h3 {
+            margin-bottom: 10px;
+        }
+
+        /* EDUCATION */
+
+        .edu-box {
+            background: white;
+            padding: 35px;
+            border-left: 6px solid #4f46e5;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .edu-box h3 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .edu-box p {
+            margin-bottom: 8px;
+        }
+
+        /* CERTIFICATIONS */
+
+        .certifications ul {
+            list-style: none;
+        }
+
+        .certifications ul li {
+            background: white;
+            margin-bottom: 18px;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .certifications ul li:hover {
+            transform: translateX(10px);
+        }
+
+        /* PROJECTS */
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-content h3 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .project-content p {
+            line-height: 1.7;
+        }
+
+        /* CONTACT */
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-box p {
+            margin-bottom: 18px;
+            font-size: 17px;
+        }
+
+        .contact-box i {
+            color: #4f46e5;
+            margin-right: 10px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        form button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 10px;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h2>Akshaya</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h3>Hello, I'm</h3>
+
+            <h1>Garaga <span>Akshaya</span></h1>
+
+            <p>
+                Passionate Computer Science Engineering student focused on
+                Full Stack Web Development, responsive UI design,
+                problem solving, and creating modern web applications.
+            </p>
+
+            <a href="#contact" class="btn">Contact Me</a>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <div class="title">
+            <h2>About Me</h2>
+            <p>Know more about me</p>
+        </div>
+
+        <div class="about-container">
+
+            <div class="about-box">
+
+                <h3>Career Objective</h3>
+
+                <p>
+                    Enthusiastic and detail-oriented B.Tech Computer Science
+                    Engineering student seeking internship opportunities to
+                    apply programming, web development, and problem-solving
+                    skills while gaining real-world industry experience.
+                </p>
+
+            </div>
+
+            <div class="about-box">
+
+                <h3>Languages Known</h3>
+
+                <p>✔ English</p>
+                <p>✔ Telugu</p>
+                <p>✔ Hindi</p>
+
+                <br>
+
+                <h3>Hobbies & Interests</h3>
+
+                <p>🏸 Badminton</p>
+                <p>🎨 Artwork</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <div class="title">
+            <h2>Technical Skills</h2>
+            <p>Technologies I know</p>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill-box">
+                <i class="fa-brands fa-html5"></i>
+                <h3>HTML5</h3>
+                <p>Responsive layouts and modern webpage structure.</p>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-brands fa-css3-alt"></i>
+                <h3>CSS3</h3>
+                <p>Creative UI design, animations and styling.</p>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-brands fa-java"></i>
+                <h3>Java</h3>
+                <p>Object-oriented programming and logic building.</p>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-brands fa-python"></i>
+                <h3>Python</h3>
+                <p>Basic programming and scripting knowledge.</p>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-solid fa-database"></i>
+                <h3>SQL</h3>
+                <p>Database management and query writing.</p>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-solid fa-code"></i>
+                <h3>C / C++</h3>
+                <p>Programming fundamentals and problem solving.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+        <div class="title">
+            <h2>Education</h2>
+            <p>My academic details</p>
+        </div>
+
+        <div class="edu-box">
+
+            <h3>B.Tech - Computer Science Engineering</h3>
+
+            <p>Aditya College of Engineering and Technology, Surampalem</p>
+
+            <p><strong>CGPA:</strong> 8.65</p>
+
+            <p><strong>Year:</strong> 2024 - 2028</p>
+
+        </div>
+
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <section class="certifications">
+
+        <div class="title">
+            <h2>Certifications</h2>
+            <p>Completed courses and certifications</p>
+        </div>
+
+        <ul>
+
+            <li>✔ C Essentials 1 – Cisco</li>
+
+            <li>✔ C Essentials 2 – Cisco</li>
+
+            <li>✔ Java Foundations – Oracle</li>
+
+            <li>✔ C++ Intermediate 1 – Cisco</li>
+
+            <li>✔ HTML & CSS Certification</li>
+
+        </ul>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <div class="title">
+            <h2>Projects</h2>
+            <p>My recent works</p>
+        </div>
+
+        <div class="projects">
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6">
+
+                <div class="project-content">
+
+                    <h3>Portfolio Website</h3>
+
+                    <p>
+                        Developed a responsive and modern personal portfolio
+                        website using HTML and CSS.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692">
+
+                <div class="project-content">
+
+                    <h3>Mini CRM</h3>
+
+                    <p>
+                        Created a Client Lead Management System for storing
+                        customer details and lead status.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+
+                <div class="project-content">
+
+                    <h3>Business Website</h3>
+
+                    <p>
+                        Designed a professional website for a local business
+                        to improve online visibility.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <div class="title">
+            <h2>Contact Me</h2>
+            <p>Get in touch with me</p>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-box">
+
+                <p><i class="fa-solid fa-phone"></i> 8332827666</p>
+
+                <p><i class="fa-solid fa-envelope"></i>
+                    akshayagaraga123@gmail.com</p>
+
+                <p><i class="fa-solid fa-location-dot"></i>
+                    Kakinada, Andhra Pradesh</p>
+
+                <p><i class="fa-brands fa-github"></i>
+                    github.com/akshayagaraga123</p>
+
+            </div>
+
+            <div class="contact-box">
+
+                <form>
+
+                    <input type="text" placeholder="Enter Your Name">
+
+                    <input type="email" placeholder="Enter Your Email">
+
+                    <textarea rows="5"
+                        placeholder="Enter Your Message"></textarea>
+
+                    <button class="btn">Send Message</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2025 Garaga Akshaya | All Rights Reserved</p>
+
+    </footer>
+
+</body>
+
+</html>
